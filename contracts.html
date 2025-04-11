@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Contracts - ChainMorph</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <!-- Mobile Menu Toggle -->
+  <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+    <i data-feather="menu"></i>
+  </button>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <div class="sidebar-logo-bg"></div>
+        <div class="sidebar-logo-inner">
+          <i data-feather="zap" class="text-primary"></i>
+        </div>
+      </div>
+      <div class="font-bold text-xl">ChainMorph</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul class="sidebar-nav-list">
+        <li>
+          <a href="index.html" class="sidebar-nav-link">
+            <i data-feather="layout" class="sidebar-nav-icon"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="contracts.html" class="sidebar-nav-link active">
+            <i data-feather="code" class="sidebar-nav-icon"></i>
+            <span>Smart Contracts</span>
+          </a>
+        </li>
+        <li>
+          <a href="security.html" class="sidebar-nav-link">
+            <i data-feather="shield" class="sidebar-nav-icon"></i>
+            <span>Security Analysis</span>
+          </a>
+        </li>
+        <li>
+          <a href="optimizations.html" class="sidebar-nav-link">
+            <i data-feather="zap" class="sidebar-nav-icon"></i>
+            <span>AI Optimizations</span>
+          </a>
+        </li>
+        <li>
+          <a href="settings.html" class="sidebar-nav-link">
+            <i data-feather="settings" class="sidebar-nav-icon"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-profile">
+          <div class="sidebar-user-avatar">
+            <span id="user-avatar-text">JD</span>
+          </div>
+          <div class="sidebar-user-details">
+            <span class="sidebar-user-address" id="wallet-address">Not connected</span>
+            <span class="sidebar-user-status" id="wallet-status">Disconnected</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-icon" id="disconnect-wallet" style="display: none;">
+          <i data-feather="log-out"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="md:ml-64">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="header-search">
+          <i data-feather="search" class="header-search-icon"></i>
+          <input type="search" placeholder="Search contracts, addresses..." class="header-search-input">
+        </div>
+        <div class="header-actions">
+          <div class="header-notification">
+            <button class="btn btn-outline btn-icon">
+              <i data-feather="bell"></i>
+            </button>
+            <span class="header-notification-badge">2</span>
+          </div>
+          <button class="btn btn-primary" id="connect-wallet">Connect Wallet</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="container py-6 px-4 md:py-8 md:px-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 class="text-3xl font-bold mb-2">Smart Contracts</h1>
+          <p class="text-muted-foreground">Manage and monitor your deployed smart contracts</p>
+        </div>
+        <button class="btn btn-primary">
+          <i data-feather="plus-circle" class="mr-2"></i> Deploy New Contract
+        </button>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex flex-col md:flex-row gap-4 mb-6">
+        <div class="flex-1">
+          <input type="search" id="contract-search" placeholder="Search by name or address..." class="header-search-input">
+        </div>
+        <div class="flex gap-2">
+          <div class="form-group mb-0">
+            <select id="status-filter" class="form-select">
+              <option value="all">All Statuses</option>
+              <option value="secure">Secure</option>
+              <option value="warning">Warning</option>
+              <option value="critical">Critical</option>
+              <option value="pending">Pending</option>
+            </select>
+          </div>
+
+          <div class="form-group mb-0">
+            <select id="network-filter" class="form-select">
+              <option value="all">All Networks</option>
+              <option value="Ethereum Mainnet">Ethereum Mainnet</option>
+              <option value="Polygon">Polygon</option>
+              <option value="Arbitrum">Arbitrum</option>
+              <option value="Optimism">Optimism</option>
+            </select>
+          </div>
+
+          <button class="btn btn-outline btn-icon">
+            <i data-feather="arrow-up-down"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Contracts Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="contracts-grid">
+        <!-- Contract cards will be inserted here by JavaScript -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="flex flex-col items-center justify-center py-12 text-center" style="display: none;">
+        <div class="rounded-full bg-muted p-3 mb-4">
+          <i data-feather="filter" class="text-muted-foreground"></i>
+        </div>
+        <h3 class="text-lg font-medium mb-1">No contracts found</h3>
+        <p class="text-muted-foreground max-w-md">
+          No contracts match your current filters. Try adjusting your search or filters.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/contracts.js"></script>
+  <script>
+    // Initialize Feather icons
+    document.addEventListener('DOMContentLoaded', () => {
+      feather.replace();
+    });
+  </script>
+</body>
+</html>
+

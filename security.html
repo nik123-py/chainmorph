@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Analysis - ChainMorph</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <!-- Mobile Menu Toggle -->
+  <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+    <i data-feather="menu"></i>
+  </button>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <div class="sidebar-logo-bg"></div>
+        <div class="sidebar-logo-inner">
+          <i data-feather="zap" class="text-primary"></i>
+        </div>
+      </div>
+      <div class="font-bold text-xl">ChainMorph</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul class="sidebar-nav-list">
+        <li>
+          <a href="index.html" class="sidebar-nav-link">
+            <i data-feather="layout" class="sidebar-nav-icon"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="contracts.html" class="sidebar-nav-link">
+            <i data-feather="code" class="sidebar-nav-icon"></i>
+            <span>Smart Contracts</span>
+          </a>
+        </li>
+        <li>
+          <a href="security.html" class="sidebar-nav-link active">
+            <i data-feather="shield" class="sidebar-nav-icon"></i>
+            <span>Security Analysis</span>
+          </a>
+        </li>
+        <li>
+          <a href="optimizations.html" class="sidebar-nav-link">
+            <i data-feather="zap" class="sidebar-nav-icon"></i>
+            <span>AI Optimizations</span>
+          </a>
+        </li>
+        <li>
+          <a href="settings.html" class="sidebar-nav-link">
+            <i data-feather="settings" class="sidebar-nav-icon"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-profile">
+          <div class="sidebar-user-avatar">
+            <span id="user-avatar-text">JD</span>
+          </div>
+          <div class="sidebar-user-details">
+            <span class="sidebar-user-address" id="wallet-address">Not connected</span>
+            <span class="sidebar-user-status" id="wallet-status">Disconnected</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-icon" id="disconnect-wallet" style="display: none;">
+          <i data-feather="log-out"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="md:ml-64">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="header-search">
+          <i data-feather="search" class="header-search-icon"></i>
+          <input type="search" placeholder="Search contracts, addresses..." class="header-search-input">
+        </div>
+        <div class="header-actions">
+          <div class="header-notification">
+            <button class="btn btn-outline btn-icon">
+              <i data-feather="bell"></i>
+            </button>
+            <span class="header-notification-badge">2</span>
+          </div>
+          <button class="btn btn-primary" id="connect-wallet">Connect Wallet</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="container py-6 px-4 md:py-8 md:px-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 class="text-3xl font-bold mb-2">Security Analysis</h1>
+          <p class="text-muted-foreground">Monitor and resolve security vulnerabilities in your smart contracts</p>
+        </div>
+        <button class="btn btn-primary">
+          <i data-feather="shield" class="mr-2"></i> Run New Analysis
+        </button>
+      </div>
+
+      <!-- Security Overview -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="stats-card-title">Security Score</h3>
+          </div>
+          <div class="card-content">
+            <div class="security-score">
+              <div class="security-score-header">
+                <div class="security-score-value">87%</div>
+                <div class="badge badge-outline" style="color: var(--blockchain-green); background-color: rgba(16, 185, 129, 0.1);">
+                  Good
+                </div>
+              </div>
+              <div class="progress">
+                <div class="progress-bar progress-bar-good" style="width: 87%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="stats-card-title">Issues by Severity</h3>
+          </div>
+          <div class="card-content">
+            <div class="severity-breakdown">
+              <div class="severity-item">
+                <div class="severity-header">
+                  <span class="severity-label severity-critical">Critical</span>
+                  <span class="severity-value">1</span>
+                </div>
+                <div class="progress progress-sm">
+                  <div class="progress-bar progress-bar-critical" style="width: 20%;"></div>
+                </div>
+              </div>
+              
+              <div class="severity-item">
+                <div class="severity-header">
+                  <span class="severity-label severity-high">High</span>
+                  <span class="severity-value">2</span>
+                </div>
+                <div class="progress progress-sm">
+                  <div class="progress-bar progress-bar-warning" style="width: 40%;"></div>
+                </div>
+              </div>
+              
+              <div class="severity-item">
+                <div class="severity-header">
+                  <span class="severity-label severity-medium">Medium</span>
+                  <span class="severity-value">1</span>
+                </div>
+                <div class="progress progress-sm">
+                  <div class="progress-bar" style="width: 20%;"></div>
+                </div>
+              </div>
+              
+              <div class="severity-item">
+                <div class="severity-header">
+                  <span class="severity-label severity-low">Low</span>
+                  <span class="severity-value">1</span>
+                </div>
+                <div class="progress progress-sm">
+                  <div class="progress-bar progress-bar-good" style="width: 20%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="stats-card-title">Resolution Status</h3>
+          </div>
+          <div class="card-content">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl font-bold">2/5</span>
+                <span class="text-xs text-muted-foreground">Issues Fixed</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" style="width: 40%;"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-muted-foreground">
+                <span>40% Complete</span>
+                <span>3 Remaining</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="stats-card-title">Last Analysis</h3>
+          </div>
+          <div class="card-content">
+            <div class="flex flex-col gap-2">
+              <div class="text-2xl font-bold">12 hours ago</div>
+              <div class="text-xs text-muted-foreground">
+                Next scheduled: 12 hours from now
+              </div>
+              <button class="btn btn-outline btn-sm mt-2">
+                <i data-feather="download" class="mr-2" style="width: 0.75rem; height: 0.75rem;"></i> Export Report
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex flex-col md:flex-row gap-4 mb-6">
+        <div class="flex-1">
+          <input type="search" id="security-search" placeholder="Search by title, contract, or address..." class="header-search-input">
+        </div>
+        <div class="flex gap-2">
+          <div class="form-group mb-0">
+            <select id="severity-filter" class="form-select">
+              <option value="all">All Severities</option>
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+
+          <div class="form-group mb-0">
+            <select id="status-filter" class="form-select">
+              <option value="all">All Statuses</option>
+              <option value="open">Open</option>
+              <option value="fixed">Fixed</option>
+              <option value="in_progress">In Progress</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Issues Table -->
+      <div class="card">
+        <div class="card-content p-0">
+          <div class="table-container">
+            <table class="table" id="security-issues-table">
+              <thead>
+                <tr>
+                  <th>Issue</th>
+                  <th>Contract</th>
+                  <th>Severity</th>
+                  <th>Status</th>
+                  <th>Detected</th>
+                  <th class="table-cell-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Security issues will be inserted here by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/security.js"></script>
+  <script>
+    // Initialize Feather icons
+    document.addEventListener('DOMContentLoaded', () => {
+      feather.replace();
+    });
+  </script>
+</body>
+</html>
+

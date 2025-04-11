@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - ChainMorph</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <!-- Mobile Menu Toggle -->
+  <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+    <i data-feather="menu"></i>
+  </button>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <div class="sidebar-logo-bg"></div>
+        <div class="sidebar-logo-inner">
+          <i data-feather="zap" class="text-primary"></i>
+        </div>
+      </div>
+      <div class="font-bold text-xl">ChainMorph</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul class="sidebar-nav-list">
+        <li>
+          <a href="index.html" class="sidebar-nav-link">
+            <i data-feather="layout" class="sidebar-nav-icon"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="contracts.html" class="sidebar-nav-link">
+            <i data-feather="code" class="sidebar-nav-icon"></i>
+            <span>Smart Contracts</span>
+          </a>
+        </li>
+        <li>
+          <a href="security.html" class="sidebar-nav-link">
+            <i data-feather="shield" class="sidebar-nav-icon"></i>
+            <span>Security Analysis</span>
+          </a>
+        </li>
+        <li>
+          <a href="optimizations.html" class="sidebar-nav-link">
+            <i data-feather="zap" class="sidebar-nav-icon"></i>
+            <span>AI Optimizations</span>
+          </a>
+        </li>
+        <li>
+          <a href="settings.html" class="sidebar-nav-link active">
+            <i data-feather="settings" class="sidebar-nav-icon"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-profile">
+          <div class="sidebar-user-avatar">
+            <span id="user-avatar-text">JD</span>
+          </div>
+          <div class="sidebar-user-details">
+            <span class="sidebar-user-address" id="wallet-address">Not connected</span>
+            <span class="sidebar-user-status" id="wallet-status">Disconnected</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-icon" id="disconnect-wallet" style="display: none;">
+          <i data-feather="log-out"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="md:ml-64">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="header-search">
+          <i data-feather="search" class="header-search-icon"></i>
+          <input type="search" placeholder="Search contracts, addresses..." class="header-search-input">
+        </div>
+        <div class="header-actions">
+          <div class="header-notification">
+            <button class="btn btn-outline btn-icon">
+              <i data-feather="bell"></i>
+            </button>
+            <span class="header-notification-badge">2</span>
+          </div>
+          <button class="btn btn-primary" id="connect-wallet">Connect Wallet</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="container py-6 px-4 md:py-8 md:px-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 class="text-3xl font-bold mb-2">Settings</h1>
+          <p class="text-muted-foreground">Manage your account and application preferences</p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tabs-list">
+          <button class="tab-trigger active" data-tab="account">
+            <i data-feather="user" class="mr-2" style="width: 1rem; height: 1rem;"></i> Account
+          </button>
+          <button class="tab-trigger" data-tab="security">
+            <i data-feather="shield" class="mr-2" style="width: 1rem; height: 1rem;"></i> Security
+          </button>
+          <button class="tab-trigger" data-tab="notifications">
+            <i data-feather="bell" class="mr-2" style="width: 1rem; height: 1rem;"></i> Notifications
+          </button>
+          <button class="tab-trigger" data-tab="preferences">
+            <i data-feather="settings" class="mr-2" style="width: 1rem; height: 1rem;"></i> Preferences
+          </button>
+        </div>
+        
+        <!-- Account Settings -->
+        <div class="tab-content active" id="tab-account">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Account Information</h2>
+              <p class="card-description">Update your account details and public profile</p>
+            </div>
+            <div class="card-content">
+              <div class="form-group">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" id="name" class="form-input" value="John Doe">
+              </div>
+              <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" class="form-input" value="john.doe@example.com">
+              </div>
+              <div class="form-group">
+                <label for="bio" class="form-label">Bio</label>
+                <textarea id="bio" class="form-textarea">Blockchain developer and smart contract enthusiast</textarea>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary" id="save-account">
+                <i data-feather="save" class="mr-2" style="width: 1rem; height: 1rem;"></i> Save Changes
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Security Settings -->
+        <div class="tab-content" id="tab-security">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Security Settings</h2>
+              <p class="card-description">Manage your API keys and security preferences</p>
+            </div>
+            <div class="card-content">
+              <div class="form-group">
+                <label for="apiKey" class="form-label">API Key</label>
+                <div class="flex">
+                  <input type="password" id="apiKey" class="form-input" value="sk_test_abcdefghijklmnopqrstuvwxyz" style="border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                  <button class="btn btn-outline" style="border-top-left-radius: 0; border-bottom-left-radius: 0;">
+                    Regenerate
+                  </button>
+                </div>
+                <p class="form-helper">This key allows API access to your account. Keep it secure.</p>
+              </div>
+              
+              <div class="separator"></div>
+              
+              <div class="form-group">
+                <h3 class="text-lg font-medium mb-2">ZK-Proof Verification Level</h3>
+                <p class="form-helper mb-2">Set the level of Zero-Knowledge Proof verification for contract modifications</p>
+                <select id="zkProofLevel" class="form-select">
+                  <option value="low">Low (Faster, less secure)</option>
+                  <option value="medium">Medium (Balanced)</option>
+                  <option value="high" selected>High (Slower, most secure)</option>
+                </select>
+              </div>
+              
+              <div class="separator"></div>
+              
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-medium">Two-Factor Authentication</h3>
+                  <p class="form-helper">Add an extra layer of security to your account</p>
+                </div>
+                <button class="btn btn-outline">Enable</button>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary" id="save-security">
+                <i data-feather="save" class="mr-2" style="width: 1rem; height: 1rem;"></i> Save Changes
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Notification Settings -->
+        <div class="tab-content" id="tab-notifications">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Notification Preferences</h2>
+              <p class="card-description">Control when and how you receive notifications</p>
+            </div>
+            <div class="card-content">
+              <h3 class="text-lg font-medium mb-4">Email Notifications</h3>
+              
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <label for="notify-security" class="form-label mb-0">Security Issues</label>
+                  <p class="form-helper">Receive alerts about security vulnerabilities</p>
+                </div>
+                <label class="form-switch">
+                  <input type="checkbox" id="notify-security" checked>
+                  <span class="form-switch-slider"></span>
+                </label>
+              </div>
+              
+              <div class="separator"></div>
+              
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <label for="notify-optimizations" class="form-label mb-0">AI Optimizations</label>
+                  <p class="form-helper">Receive notifications about new optimization suggestions</p>
+                </div>
+                <label class="form-switch">
+                  <input type="checkbox" id="notify-optimizations" checked>
+                  <span class="form-switch-slider"></span>
+                </label>
+              </div>
+              
+              <div class="separator"></div>
+              
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <label for="notify-deployments" class="form-label mb-0">Contract Deployments</label>
+                  <p class="form-helper">Receive notifications when contracts are deployed</p>
+                </div>
+                <label class="form-switch">
+                  <input type="checkbox" id="notify-deployments">
+                  <span class="form-switch-slider"></span>
+                </label>
+              </div>
+              
+              <div class="separator"></div>
+              
+              <h3 class="text-lg font-medium mb-4">Automation</h3>
+              
+              <div class="flex items-center justify-between">
+                <div>
+                  <label for="auto-approve" class="form-label mb-0">Auto-approve Minor Optimizations</label>
+                  <p class="form-helper">Automatically approve low-risk optimizations</p>
+                </div>
+                <label class="form-switch">
+                  <input type="checkbox" id="auto-approve">
+                  <span class="form-switch-slider"></span>
+                </label>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary" id="save-notifications">
+                <i data-feather="save" class="mr-2" style="width: 1rem; height: 1rem;"></i> Save Changes
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Preferences Settings -->
+        <div class="tab-content" id="tab-preferences">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Application Preferences</h2>
+              <p class="card-description">Customize your application experience</p>
+            </div>
+            <div class="card-content">
+              <h3 class="text-lg font-medium mb-4">Appearance</h3>
+              
+              <div class="form-group">
+                <label class="form-label">Theme</label>
+                <div class="flex items-center gap-2">
+                  <button class="btn btn-outline" id="theme-light">
+                    <i data-feather="sun" class="mr-2" style="width: 1rem; height: 1rem;"></i> Light
+                  </button>
+                  <button class="btn btn-primary" id="theme-dark">
+                    <i data-feather="moon" class="mr-2" style="width: 1rem; height: 1rem;"></i> Dark
+                  </button>
+                  <button class="btn btn-outline" id="theme-system">
+                    <i data-feather="monitor" class="mr-2" style="width: 1rem; height: 1rem;"></i> System
+                  </button>
+                </div>
+              </div>
+              
+              <div class="separator"></div>
+              
+              <h3 class="text-lg font-medium mb-4">Blockchain Settings</h3>
+              
+              <div class="form-group">
+                <label for="default-network" class="form-label">Default Network</label>
+                <select id="default-network" class="form-select">
+                  <option value="ethereum" selected>Ethereum Mainnet</option>
+                  <option value="polygon">Polygon</option>
+                  <option value="arbitrum">Arbitrum</option>
+                  <option value="optimism">Optimism</option>
+                  <option value="bsc">Binance Smart Chain</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="gas-price" class="form-label">Default Gas Price</label>
+                <select id="gas-price" class="form-select">
+                  <option value="low">Low (Slower)</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High (Faster)</option>
+                </select>
+              </div>
+              
+              <div class="separator"></div>
+              
+              <h3 class="text-lg font-medium mb-4">AI Settings</h3>
+              
+              <div class="form-group">
+                <label for="ai-model" class="form-label">AI Model Version</label>
+                <select id="ai-model" class="form-select">
+                  <option value="gpt-3.5">Standard (GPT-3.5)</option>
+                  <option value="gpt-4" selected>Advanced (GPT-4)</option>
+                  <option value="custom">Custom (Self-hosted)</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary" id="save-preferences">
+                <i data-feather="save" class="mr-2" style="width: 1rem; height: 1rem;"></i> Save Changes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/settings.js"></script>
+  <script>
+    // Initialize Feather icons
+    document.addEventListener('DOMContentLoaded', () => {
+      feather.replace();
+    });
+  </script>
+</body>
+</html>
+

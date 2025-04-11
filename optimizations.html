@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Optimizations - ChainMorph</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <!-- Mobile Menu Toggle -->
+  <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+    <i data-feather="menu"></i>
+  </button>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <div class="sidebar-logo-bg"></div>
+        <div class="sidebar-logo-inner">
+          <i data-feather="zap" class="text-primary"></i>
+        </div>
+      </div>
+      <div class="font-bold text-xl">ChainMorph</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul class="sidebar-nav-list">
+        <li>
+          <a href="index.html" class="sidebar-nav-link">
+            <i data-feather="layout" class="sidebar-nav-icon"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="contracts.html" class="sidebar-nav-link">
+            <i data-feather="code" class="sidebar-nav-icon"></i>
+            <span>Smart Contracts</span>
+          </a>
+        </li>
+        <li>
+          <a href="security.html" class="sidebar-nav-link">
+            <i data-feather="shield" class="sidebar-nav-icon"></i>
+            <span>Security Analysis</span>
+          </a>  class="sidebar-nav-icon"></i>
+            <span>Security Analysis</span>
+          </a>
+        </li>
+        <li>
+          <a href="optimizations.html" class="sidebar-nav-link active">
+            <i data-feather="zap" class="sidebar-nav-icon"></i>
+            <span>AI Optimizations</span>
+          </a>
+        </li>
+        <li>
+          <a href="settings.html" class="sidebar-nav-link">
+            <i data-feather="settings" class="sidebar-nav-icon"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-profile">
+          <div class="sidebar-user-avatar">
+            <span id="user-avatar-text">JD</span>
+          </div>
+          <div class="sidebar-user-details">
+            <span class="sidebar-user-address" id="wallet-address">Not connected</span>
+            <span class="sidebar-user-status" id="wallet-status">Disconnected</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-icon" id="disconnect-wallet" style="display: none;">
+          <i data-feather="log-out"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="md:ml-64">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="header-search">
+          <i data-feather="search" class="header-search-icon"></i>
+          <input type="search" placeholder="Search contracts, addresses..." class="header-search-input">
+        </div>
+        <div class="header-actions">
+          <div class="header-notification">
+            <button class="btn btn-outline btn-icon">
+              <i data-feather="bell"></i>
+            </button>
+            <span class="header-notification-badge">2</span>
+          </div>
+          <button class="btn btn-primary" id="connect-wallet">Connect Wallet</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="container py-6 px-4 md:py-8 md:px-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 class="text-3xl font-bold mb-2">AI Optimizations</h1>
+          <p class="text-muted-foreground">Review and apply AI-suggested optimizations for your smart contracts</p>
+        </div>
+        <button class="btn btn-primary">
+          <i data-feather="zap" class="mr-2"></i> Generate New Optimizations
+        </button>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex flex-col md:flex-row gap-4 mb-6">
+        <div class="flex-1">
+          <input type="search" id="optimization-search" placeholder="Search by title, contract, or address..." class="header-search-input">
+        </div>
+        <div class="flex gap-2">
+          <div class="form-group mb-0">
+            <select id="type-filter" class="form-select">
+              <option value="all">All Types</option>
+              <option value="gas">Gas Optimization</option>
+              <option value="security">Security Fix</option>
+              <option value="feature">Feature Enhancement</option>
+            </select>
+          </div>
+
+          <div class="form-group mb-0">
+            <select id="status-filter" class="form-select">
+              <option value="all">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+
+          <button class="btn btn-outline btn-icon">
+            <i data-feather="arrow-up-down"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optimizations Tabs -->
+      <div class="tabs">
+        <div class="tabs-list">
+          <button class="tab-trigger active" data-tab="all">All (5)</button>
+          <button class="tab-trigger" data-tab="pending">Pending (2)</button>
+          <button class="tab-trigger" data-tab="approved">Approved (2)</button>
+          <button class="tab-trigger" data-tab="rejected">Rejected (1)</button>
+        </div>
+        
+        <div class="tab-content active" id="tab-all">
+          <div id="all-optimizations">
+            <!-- All optimizations will be inserted here by JavaScript -->
+          </div>
+        </div>
+        
+        <div class="tab-content" id="tab-pending">
+          <div id="pending-optimizations">
+            <!-- Pending optimizations will be inserted here by JavaScript -->
+          </div>
+        </div>
+        
+        <div class="tab-content" id="tab-approved">
+          <div id="approved-optimizations">
+            <!-- Approved optimizations will be inserted here by JavaScript -->
+          </div>
+        </div>
+        
+        <div class="tab-content" id="tab-rejected">
+          <div id="rejected-optimizations">
+            <!-- Rejected optimizations will be inserted here by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/optimizations.js"></script>
+  <script>
+    // Initialize Feather icons
+    document.addEventListener('DOMContentLoaded', () => {
+      feather.replace();
+    });
+  </script>
+</body>
+</html>
+

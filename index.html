@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChainMorph - AI-Powered Smart Contract Evolution</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <!-- Mobile Menu Toggle -->
+  <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+    <i data-feather="menu"></i>
+  </button>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <div class="sidebar-logo-bg"></div>
+        <div class="sidebar-logo-inner">
+          <i data-feather="zap" class="text-primary"></i>
+        </div>
+      </div>
+      <div class="font-bold text-xl">ChainMorph</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul class="sidebar-nav-list">
+        <li>
+          <a href="index.html" class="sidebar-nav-link active">
+            <i data-feather="layout" class="sidebar-nav-icon"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="contracts.html" class="sidebar-nav-link">
+            <i data-feather="code" class="sidebar-nav-icon"></i>
+            <span>Smart Contracts</span>
+          </a>
+        </li>
+        <li>
+          <a href="security.html" class="sidebar-nav-link">
+            <i data-feather="shield" class="sidebar-nav-icon"></i>
+            <span>Security Analysis</span>
+          </a>
+        </li>
+        <li>
+          <a href="optimizations.html" class="sidebar-nav-link">
+            <i data-feather="zap" class="sidebar-nav-icon"></i>
+            <span>AI Optimizations</span>
+          </a>
+        </li>
+        <li>
+          <a href="settings.html" class="sidebar-nav-link">
+            <i data-feather="settings" class="sidebar-nav-icon"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-profile">
+          <div class="sidebar-user-avatar">
+            <span id="user-avatar-text">JD</span>
+          </div>
+          <div class="sidebar-user-details">
+            <span class="sidebar-user-address" id="wallet-address">Not connected</span>
+            <span class="sidebar-user-status" id="wallet-status">Disconnected</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-icon" id="disconnect-wallet" style="display: none;">
+          <i data-feather="log-out"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="md:ml-64">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="header-search">
+          <i data-feather="search" class="header-search-icon"></i>
+          <input type="search" placeholder="Search contracts, addresses..." class="header-search-input">
+        </div>
+        <div class="header-actions">
+          <div class="header-notification">
+            <button class="btn btn-outline btn-icon">
+              <i data-feather="bell"></i>
+            </button>
+            <span class="header-notification-badge">2</span>
+          </div>
+          <button class="btn btn-primary" id="connect-wallet">Connect Wallet</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="container py-6 px-4 md:py-8 md:px-6">
+      <div id="welcome-screen" class="welcome-screen">
+        <div class="welcome-icon">
+          <div class="welcome-icon-inner">
+            <i data-feather="zap" class="text-primary"></i>
+          </div>
+        </div>
+        <h1 class="welcome-title">Welcome to ChainMorph</h1>
+        <p class="welcome-description">Connect your wallet to access the AI-powered smart contract monitoring dashboard</p>
+        <button class="btn btn-primary" id="welcome-connect-wallet">Connect Wallet</button>
+      </div>
+
+      <div id="dashboard-content" style="display: none;">
+        <div class="mb-8">
+          <h1 class="text-3xl font-bold mb-2">Dashboard</h1>
+          <p class="text-muted-foreground">Monitor and optimize your smart contracts with AI-powered analysis</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="card">
+            <div class="card-header">
+              <div class="stats-card-header">
+                <h3 class="stats-card-title">Total Contracts</h3>
+                <div class="stats-card-icon">
+                  <i data-feather="code" style="color: var(--blockchain-blue);"></i>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="stats-card-value">12</div>
+              <div class="stats-card-description">Deployed across 3 networks</div>
+              <div class="stats-card-trend">
+                <span class="stats-card-trend-value stats-card-trend-positive">+20%</span>
+                <span>from last month</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="stats-card-header">
+                <h3 class="stats-card-title">Security Score</h3>
+                <div class="stats-card-icon">
+                  <i data-feather="shield" style="color: var(--blockchain-purple);"></i>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="stats-card-value">87%</div>
+              <div class="stats-card-description">Based on latest analysis</div>
+              <div class="stats-card-trend">
+                <span class="stats-card-trend-value stats-card-trend-positive">+5%</span>
+                <span>from last month</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="stats-card-header">
+                <h3 class="stats-card-title">AI Optimizations</h3>
+                <div class="stats-card-icon">
+                  <i data-feather="zap" style="color: var(--blockchain-pink);"></i>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="stats-card-value">7</div>
+              <div class="stats-card-description">Pending approval</div>
+              <div class="stats-card-trend">
+                <span class="stats-card-trend-value stats-card-trend-positive">+2</span>
+                <span>from last month</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="stats-card-header">
+                <h3 class="stats-card-title">Active Alerts</h3>
+                <div class="stats-card-icon">
+                  <i data-feather="alert-triangle" style="color: var(--blockchain-yellow);"></i>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="stats-card-value">3</div>
+              <div class="stats-card-description">2 high, 1 medium severity</div>
+              <div class="stats-card-trend">
+                <span class="stats-card-trend-value stats-card-trend-negative">+1</span>
+                <span>from last month</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Contracts -->
+        <div class="mb-8">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-bold">Recent Contracts</h2>
+            <a href="contracts.html" class="btn btn-outline btn-sm">View All</a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="recent-contracts">
+            <!-- Contract cards will be inserted here by JavaScript -->
+          </div>
+        </div>
+
+        <!-- AI Suggestions -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-bold">AI Suggestions</h2>
+            <a href="optimizations.html" class="btn btn-outline btn-sm">View All</a>
+          </div>
+          <div id="ai-suggestions">
+            <!-- AI suggestion cards will be inserted here by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Initialize Feather icons
+    document.addEventListener('DOMContentLoaded', () => {
+      feather.replace();
+    });
+  </script>
+</body>
+</html>
+
